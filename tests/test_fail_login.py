@@ -1,7 +1,9 @@
 from pages.log_in_page import LoginPage
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
+import allure
 
 
+@allure.title("test failure")
 def test_login_failure(page:Page):
     login_page = LoginPage(page)
     login_page.navigate()

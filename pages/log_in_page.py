@@ -1,4 +1,5 @@
 from playwright.sync_api import Page, expect
+import allure
 
 
 class LoginPage:
@@ -12,7 +13,8 @@ class LoginPage:
 
     def navigate(self):
         """Открывает страницу логина."""
-        self.page.goto('https://zimaev.github.io/pom/')
+        with allure.step("Открывю стрницу логин"):
+            self.page.goto('https://zimaev.github.io/pom/')
 
     def login(self, username: str, password: str):
         """Выполняет вход с заданными учетными данными."""
@@ -26,3 +28,7 @@ class LoginPage:
 
     def check_message(self, message:str):
         expect(self.error_message).to_have_text(message)
+        allure.attach(
+            self.error_message.screenshot(),
+            name="Screen shot to locator log in message"
+        )

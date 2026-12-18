@@ -1,4 +1,5 @@
 from playwright.sync_api import Page, expect
+import allure
 
 
 class DashboardPage:
@@ -9,3 +10,8 @@ class DashboardPage:
 
     def check_login_message(self, user:str):
         expect(self.login_message).to_have_text(f"Welcome {user}")
+        allure.attach(
+            self.login_message.screenshot(),
+            name="Screen shot to locator log in message"
+        )
+
