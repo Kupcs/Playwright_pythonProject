@@ -9,7 +9,8 @@ class DashboardPage:
         self.login_message=page.locator("#usernameDisplay")
 
     def check_login_message(self, user:str):
-        expect(self.login_message).to_have_text(f"Welcome {user}")
+        with allure.step("Проверяю приветственное сообщение"):
+         expect(self.login_message).to_have_text(f"Welcome {user}")
         allure.attach(
             self.login_message.screenshot(),
             name="Screen shot to locator log in message"

@@ -3,4 +3,3 @@ playwright
 allure-pytest
 pytest-playwright
 allure-pytest
-

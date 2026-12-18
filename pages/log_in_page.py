@@ -27,7 +27,8 @@ class LoginPage:
         return self.error_message.inner_text()
 
     def check_message(self, message:str):
-        expect(self.error_message).to_have_text(message)
+        with allure.step("Проверяю приветственное сообщение"):
+         expect(self.error_message).to_have_text(message)
         allure.attach(
             self.error_message.screenshot(),
             name="Screen shot to locator log in message"
